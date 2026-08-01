@@ -11,6 +11,8 @@ namespace Business.Abstract
 
         public Task UpdateAsync(UpdateBrandDTO model);  
 
-        public Task<GetBrandDTO?> GetAsync(GetBrandDTO model);
+        public Task<GetBrandDTO?> GetAsync(Guid id);
+
+        public Task DeleteAsync(Guid id);
     }
 }

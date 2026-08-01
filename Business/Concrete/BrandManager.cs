@@ -21,6 +21,16 @@ namespace Business.Concrete
             await _brandDAL.AddAsync(brand);    
         }
 
+        public async Task DeleteAsync(Guid id)
+        {
+            var findBrand = await _brandDAL.GetAsync(x => x.Id == id);
+
+            if (findBrand == null)
+                throw new Exception("Silinəcək marka tapılmadı!");
+
+            await _brandDAL.RemoveAsync(findBrand);
+        }
+
         public async Task<GetBrandDTO?> GetAsync(Guid id)
         {
             var findBrand = await _brandDAL.GetAsync(x => x.Id == id);
@@ -37,10 +47,7 @@ namespace Business.Concrete
                 return null;
         }
 
-        public Task<GetBrandDTO?> GetAsync(GetBrandDTO model)
-        {
-            throw new NotImplementedException();
-        }
+      
 
         public async Task UpdateAsync(UpdateBrandDTO model)
         {
