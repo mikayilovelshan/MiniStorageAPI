@@ -1,0 +1,16 @@
+﻿using Entities.DTOs.BrandDTO;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Business.Abstract
+{
+    public interface IBrandService 
+    {
+        public Task AddAsync(CreateBrandDTO model);
+
+        public Task UpdateAsync(UpdateBrandDTO model);  
+
+        public Task<GetBrandDTO?> GetAsync(GetBrandDTO model);
+    }
+}
