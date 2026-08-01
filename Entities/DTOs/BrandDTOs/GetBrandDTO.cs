@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Entities.DTOs.BrandDTO
 {
-    public class GetBrandDTO
+    public record GetBrandDTO
     {
         public Guid Id { get; set; }    
 

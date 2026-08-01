@@ -1,4 +1,7 @@
-﻿using Entities.DTOs.BrandDTO;
+﻿using Core.Repository.Entity_Framework;
+using DataAccess.Context;
+using Entities.DTOs.BrandDTO;
+using Entities.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -11,6 +14,6 @@ namespace Business.Abstract
 
         public Task UpdateAsync(UpdateBrandDTO model);  
 
-        public Task<GetBrandDTO?> GetAsync(GetBrandDTO model);
+        public Task<GetBrandDTO?> GetAsync(Guid id);
     }
 }

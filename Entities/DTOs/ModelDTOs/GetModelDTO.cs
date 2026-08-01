@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Entities.DTOs.ModelDTOs
 {
-    public class GetModelDTO
+    public record GetModelDTO
     {
         public Guid Id { get; set; }    
 

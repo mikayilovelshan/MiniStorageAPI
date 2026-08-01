@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Entities.DTOs.BrandDTO
 {
-    public class CreateBrandDTO
+    public record CreateBrandDTO
     {
         public string Name { get; set; }    
     }

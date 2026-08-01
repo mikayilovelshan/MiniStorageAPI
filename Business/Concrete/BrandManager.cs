@@ -37,10 +37,6 @@ namespace Business.Concrete
                 return null;
         }
 
-        public Task<GetBrandDTO?> GetAsync(GetBrandDTO model)
-        {
-            throw new NotImplementedException();
-        }
 
         public async Task UpdateAsync(UpdateBrandDTO model)
         {
