@@ -8,7 +8,5 @@ namespace Entities.Entities
     public class Bantype : BaseEntity
     {
         public string Name { get; set; }
-
-      
     }
 }

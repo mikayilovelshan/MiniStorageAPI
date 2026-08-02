@@ -9,44 +9,34 @@ using System.Text;
 
 namespace Business.Concrete
 {
-    public class BrandManager(IBrandDAL _brandDAL) : IBrandService
+    public class BrandManager :BaseManager<Brand,GetBrandDTO,CreateBrandDTO,UpdateBrandDTO>, IBrandService
     {
-        public async Task AddAsync(CreateBrandDTO model)
-        {
-            Brand brand = new()
+        public BrandManager(IBrandDAL _brandDAL) : base(_brandDAL,
+
+            createDTO=> new Brand
             {
-                Name = model.Name
-            };
+                Name = createDTO.Name
+            },
 
-            await _brandDAL.AddAsync(brand);    
-        }
 
-        public async Task<GetBrandDTO?> GetAsync(Guid id)
-        {
-            var findBrand = await _brandDAL.GetAsync(x => x.Id == id);
-
-            if (findBrand != null)
+            entity=>new GetBrandDTO
             {
-                return new GetBrandDTO
-                {
-                    Name = findBrand.Name,
-                };
-            }
+                Id = entity.Id,
+                Name = entity.Name,
 
-            else
-                return null;
-        }
+            },
 
-
-        public async Task UpdateAsync(UpdateBrandDTO model)
-        {
-            var findBrand = await _brandDAL.GetAsync(x => x.Id == model.Id);
-
-            if (findBrand != null)
+            (updateDTO, existingBrand) =>
             {
-                findBrand.Name = model.Name;
-                await _brandDAL.UpdateAsync(findBrand);
-            }
+                existingBrand.Name = updateDTO.Name;
+            })
+
+            
+        {
+
         }
+        
+
+        
     }
 }

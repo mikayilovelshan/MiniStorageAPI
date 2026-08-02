@@ -12,9 +12,15 @@ namespace DataAccess.Context
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server = (localdb)\\MSSQLLocalDB; Database = TurboazDb; TrustServerCertificate = true; ");
+            optionsBuilder.UseSqlServer("Server = Asus-G16; Database = MiniTurboAzDb;Trusted_Connection=True; TrustServerCertificate = true; ");
         }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
 
+            modelBuilder.Entity<CarAnnouncement>().HasOne(x=> x.Brand).WithMany(x=>x.Cars).HasForeignKey(x=>x.BrandId).OnDelete(DeleteBehavior.NoAction);
+            modelBuilder.Entity<CarAnnouncement>().HasOne(x=>x.Bantype).WithMany().HasForeignKey(x=>x.BanTypeId).OnDelete(DeleteBehavior.NoAction);
+        }
         public DbSet<Bantype> BanTypes { get; set; }
 
         public DbSet<Brand> Brands {  get; set; }
