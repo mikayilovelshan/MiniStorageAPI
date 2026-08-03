@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Entities.Entities;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -12,5 +13,13 @@ namespace Entities.DTOs.CarAnnouncementDTOs
         public decimal Price { get; set; }
         public int Mileage { get; set; }
         public Guid CityId { get; set; }
+        public int Year {  get; set; }
+        
+        public bool IsNew {  get; set; }
+        public bool IsCredit { get; set; }
+        public bool IsBarter  { get; set; }
+
+        public Guid ModelId { get; set; }
+        public Guid BantypeId { get; set; }
     }
 }

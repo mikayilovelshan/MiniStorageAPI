@@ -26,6 +26,6 @@ namespace Entities.DTOs.CarAnnouncemenDTOs
         public Guid BanTypeId { get; set; }
         
 
-        public List<Photo> PhotoUrls { get; set; }
+        //public List<Photo> PhotoUrls { get; set; }
     }
 }

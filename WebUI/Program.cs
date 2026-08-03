@@ -19,7 +19,8 @@ builder.Services.AddScoped<ICityService, CityManager>();
 
 builder.Services.AddScoped<IBrandDAL, EfBrandDAL>();
 builder.Services.AddScoped<IBrandService, BrandManager>();
-
+builder.Services.AddScoped<ICarAnnouncementDAL, EfCarAnnouncementDAL>();
+builder.Services.AddScoped<ICarAnnouncementService, CarAnnouncementManager>();
 
 var app = builder.Build();
 

@@ -6,8 +6,7 @@ using System.Text;
 namespace Entities.Entities
 {
     public class Photo : BaseEntity
-    {
-        public Guid Id { get; set; }    
+    {  
 
         public string PhotoUrl { get; set; } 
         

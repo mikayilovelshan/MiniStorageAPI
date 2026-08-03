@@ -11,74 +11,65 @@ using System.Net;
 
 namespace Business.Concrete
 {
-    public class CarAnnouncementManager(ICarAnnouncementDAL _carAnnouncementDAL) : ICarAnnouncementService
+    public class CarAnnouncementManager : BaseManager<CarAnnouncement,GetCarAnnouncementDTO,CreateCarAnnouncementDTO,UpdateCarAnnouncementDTO>, ICarAnnouncementService
     {
-        public async Task CreateCarAsync(CreateCarAnnouncementDTO model)
-        {
-            CarAnnouncement carAnnouncement = new()
+        public CarAnnouncementManager(ICarAnnouncementDAL _carAnnouncementDAL) : base (_carAnnouncementDAL,
+            createDTO => new CarAnnouncement
             {
-                Title = model.Title,
-                Price = model.Price,    
-                Description = model.Description,    
-                Year = model.Year,
-                Mileage = model.Mileage,
-                IsBarter = model.IsBarter,
-                IsCredit = model.IsCredit,
-                IsNew = model.IsNew,
-                ModelId = model.ModelId,    
-            };
+                Title = createDTO.Title,
+                Description = createDTO.Description,
+                Mileage = createDTO.Mileage,
+                Price = createDTO.Price,
+                Year = createDTO.Year,
 
-            await _carAnnouncementDAL.AddAsync(carAnnouncement);
-        }
+                IsNew = createDTO.IsNew,
+                IsBarter = createDTO.IsBarter,
+                IsCredit = createDTO.IsCredit,
 
-        public async Task<GetCarAnnouncementDTO> GetCarAsync(Guid id)
-        {
-            var findCar = await _carAnnouncementDAL.GetAsync(x => x.Id == id);
+                ModelId = createDTO.ModelId,
+                CityId = createDTO.CityId,
+                BanTypeId = createDTO.BanTypeId
+            },
 
-            if (findCar != null)
-                return new GetCarAnnouncementDTO
-                {
-                    Title = findCar.Title,
-                    Price = findCar.Price,
-                    Description = findCar.Description,
-                    Mileage = findCar.Mileage,
-                    Year = findCar.Year,
-                    IsBarter = findCar.IsBarter,
-                    IsCredit = findCar.IsCredit,
-                    IsNew = findCar.IsNew,
-                    Model = findCar.Model,
-                    City = findCar.City,
-                    Bantype = findCar.Bantype,
-                    Photos = findCar.Photos ?? new List<Photo>()
-
-                };
-
-            else
-                return null;
-        }
-
-        public Task GetCarAsync(GetCarAnnouncementDTO model)
-        {
-            throw new NotImplementedException();
-        }
-
-        public async Task UpdateCarAsync(UpdateCarAnnouncementDTO model)
-        {
-            var findCar = await _carAnnouncementDAL.GetAsync(x => x.Id == model.Id);
-
-            if (findCar != null)
+            entity => new GetCarAnnouncementDTO
             {
-                findCar.Title = model.Title;
-                findCar.Price = model.Price;
-                findCar.CityId = model.CityId;
-                findCar.Description = model.Description;
-                findCar.Mileage = model.Mileage;
+                Id = entity.Id,
+                Title = entity.Title,
+                Description= entity.Description,
+                Mileage= entity.Mileage,
+                Price = entity.Price,
+                Year = entity.Year,
 
-                await _carAnnouncementDAL.UpdateAsync(findCar);
-            }
-            
+                IsNew = entity.IsNew,
+                IsBarter = entity.IsBarter,
+                IsCredit = entity.IsCredit,
 
+                Model = entity.Model,
+                City = entity.City,
+                Bantype = entity.Bantype
+            },
+
+            (updateDTO, existingEntity) =>
+            {
+                existingEntity.Title=updateDTO.Title;
+                existingEntity.Description=updateDTO.Description;
+                existingEntity.Price=updateDTO.Price;
+                existingEntity.Mileage=updateDTO.Mileage;
+                existingEntity.CityId=updateDTO.CityId;
+                existingEntity.Year = updateDTO.Year;   
+
+                existingEntity.IsNew = updateDTO.IsNew;          
+                existingEntity.IsBarter = updateDTO.IsBarter;    
+                existingEntity.IsCredit = updateDTO.IsCredit;
+
+                existingEntity.ModelId=updateDTO.ModelId;
+                existingEntity.BanTypeId = updateDTO.BantypeId;
+            })
+
+        {
 
         }
+
+
     }
 }
