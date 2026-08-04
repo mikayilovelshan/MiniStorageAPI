@@ -12,7 +12,7 @@ namespace DataAccess.Context
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server = (localdb)\\MSSQLLocalDB; Database = MiniTurboAzDb;Trusted_Connection=True; TrustServerCertificate = true; ");
+            optionsBuilder.UseSqlServer("Server = Asus-G16; Database = MiniTurboAzDb;Trusted_Connection=True; TrustServerCertificate = true; ");
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
