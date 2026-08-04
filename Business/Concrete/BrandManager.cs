@@ -26,32 +26,12 @@ namespace Business.Concrete
 
             },
 
-        public async Task DeleteAsync(Guid id)
+        (updateDTO , existingDTO) =>
         {
-            var findBrand = await _brandDAL.GetAsync(x => x.Id == id);
+            existingDTO.Name = updateDTO.Name;
+        })
 
-            if (findBrand == null)
-                throw new Exception("Silinəcək marka tapılmadı!");
-
-            await _brandDAL.RemoveAsync(findBrand);
-        }
-
-        public async Task<GetBrandDTO?> GetAsync(Guid id)
-        {
-            var findBrand = await _brandDAL.GetAsync(x => x.Id == id);
-
-            if (findBrand != null)
-            {
-                return new GetBrandDTO
-                {
-                    Name = findBrand.Name,
-                };
-            }
-
-        }
-
-      
-
+        { }
         
     }
 }

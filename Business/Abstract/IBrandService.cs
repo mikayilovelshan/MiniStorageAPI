@@ -8,15 +8,8 @@ using System.Text;
 
 namespace Business.Abstract
 {
-    public interface IBrandService 
+    public interface IBrandService : IServiceBase<GetBrandDTO, CreateBrandDTO, UpdateBrandDTO>
     {
-        public Task AddAsync(CreateBrandDTO model);
 
-        public Task UpdateAsync(UpdateBrandDTO model);  
-
-        public Task<GetBrandDTO?> GetAsync(Guid id);
-
-        public Task DeleteAsync(Guid id);
-        public Task<GetBrandDTO?> GetAsync(Guid id);
     }
 }
