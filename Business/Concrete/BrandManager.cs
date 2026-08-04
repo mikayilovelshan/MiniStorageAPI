@@ -26,17 +26,12 @@ namespace Business.Concrete
 
             },
 
-            (updateDTO, existingBrand) =>
-            {
-                existingBrand.Name = updateDTO.Name;
-            })
-
-            
+        (updateDTO , existingDTO) =>
         {
+            existingDTO.Name = updateDTO.Name;
+        })
 
-        }
-        
-
+        { }
         
     }
 }

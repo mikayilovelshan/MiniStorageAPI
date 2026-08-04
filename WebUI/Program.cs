@@ -19,6 +19,15 @@ builder.Services.AddScoped<ICityService, CityManager>();
 
 builder.Services.AddScoped<IBrandDAL, EfBrandDAL>();
 builder.Services.AddScoped<IBrandService, BrandManager>();
+
+builder.Services.AddScoped<IModelDAL, EfModelDAL>();
+
+builder.Services.AddScoped<IModelService, ModelManager>();
+
+
+builder.Services.AddScoped<IBanTypeDAL, EfBanTypeDAL>();
+
+builder.Services.AddScoped<IBanTypeService, BanTypeManager>();
 builder.Services.AddScoped<ICarAnnouncementDAL, EfCarAnnouncementDAL>();
 builder.Services.AddScoped<ICarAnnouncementService, CarAnnouncementManager>();
 

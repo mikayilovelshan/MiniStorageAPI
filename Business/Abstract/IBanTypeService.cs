@@ -1,10 +1,13 @@
-﻿using System;
+﻿using Core.Repository;
+using Entities.DTOs.BanTypeDTOs;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Business.Abstract
 {
-    public interface IBanTypeService
+    public interface IBanTypeService : IServiceBase<GetBanTypeDTO, CreateBanTypeDTO, UpdateBanTypeDTO>
     {
+
     }
 }

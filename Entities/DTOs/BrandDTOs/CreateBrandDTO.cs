@@ -6,6 +6,8 @@ namespace Entities.DTOs.BrandDTO
 {
     public record CreateBrandDTO
     {
-        public string Name { get; set; }    
+        public string Name { get; set; }  
+        
+     
     }
 }

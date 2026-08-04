@@ -20,7 +20,7 @@ namespace Core.Repository.Entity_Framework
 
         }
 
-        public async Task<List<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> expression = null, bool tracking = false)
+        public virtual async Task<List<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> expression = null, bool tracking = false)
         {
             using var context = new TContext();
             IQueryable<TEntity> result = context.Set<TEntity>();

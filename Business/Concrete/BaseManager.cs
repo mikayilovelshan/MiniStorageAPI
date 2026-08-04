@@ -69,6 +69,7 @@ namespace Business.Concrete
         public async Task UpdateAsync(TUpdateDTO model)
         {
             var id = (Guid)model.GetType().GetProperty("Id")?.GetValue(model);
+
             var entity = await _repository.GetAsync(x => EF.Property<Guid>(x, "Id") == id);
             if(entity!= null )
             {
