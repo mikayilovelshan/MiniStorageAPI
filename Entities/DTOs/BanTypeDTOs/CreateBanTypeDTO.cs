@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Entities.DTOs.BanTypeDTOs
 {
-    public class CreateBanTypeDTO
+    public record CreateBanTypeDTO
     {
         public string Name { get; set; }    
     }

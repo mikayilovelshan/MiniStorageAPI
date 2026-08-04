@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Entities.DTOs.CarAnnouncementDTOs
 {
-    public class UpdateCarAnnouncementDTO
+    public record UpdateCarAnnouncementDTO
     {
         public Guid Id { get; set; }
         public string Title { get; set; }

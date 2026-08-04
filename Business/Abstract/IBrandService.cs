@@ -1,4 +1,7 @@
-﻿using Entities.DTOs.BrandDTO;
+﻿using Core.Repository.Entity_Framework;
+using DataAccess.Context;
+using Entities.DTOs.BrandDTO;
+using Entities.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,5 +17,6 @@ namespace Business.Abstract
         public Task<GetBrandDTO?> GetAsync(Guid id);
 
         public Task DeleteAsync(Guid id);
+        public Task<GetBrandDTO?> GetAsync(Guid id);
     }
 }

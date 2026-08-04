@@ -7,6 +7,9 @@ namespace Entities.Entities
 {
     public class CarAnnouncement : BaseEntity
     {
+        public Guid? BrandId { get; set; }
+        public Brand Brand { get; set; }
+
         public string Title { get; set; } 
         public string Description { get; set; } 
         public decimal Price { get; set; }
@@ -27,6 +30,6 @@ namespace Entities.Entities
         public Guid BanTypeId { get; set; }
         public Bantype Bantype { get; set; } 
 
-        public List<Photo> Photos { get; set; } 
+        public List<Photo> Photos { get; set; }
     }
 }

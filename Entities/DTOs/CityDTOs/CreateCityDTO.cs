@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Entities.DTOs.CityDTOs
 {
-    public class CreateCityDTO
+    public record CreateCityDTO
     {
         public string Name { get; set; }    
     }

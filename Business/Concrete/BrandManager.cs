@@ -9,17 +9,22 @@ using System.Text;
 
 namespace Business.Concrete
 {
-    public class BrandManager(IBrandDAL _brandDAL) : IBrandService
+    public class BrandManager :BaseManager<Brand,GetBrandDTO,CreateBrandDTO,UpdateBrandDTO>, IBrandService
     {
-        public async Task AddAsync(CreateBrandDTO model)
-        {
-            Brand brand = new()
-            {
-                Name = model.Name
-            };
+        public BrandManager(IBrandDAL _brandDAL) : base(_brandDAL,
 
-            await _brandDAL.AddAsync(brand);    
-        }
+            createDTO=> new Brand
+            {
+                Name = createDTO.Name
+            },
+
+
+            entity=>new GetBrandDTO
+            {
+                Id = entity.Id,
+                Name = entity.Name,
+
+            },
 
         public async Task DeleteAsync(Guid id)
         {
@@ -43,21 +48,10 @@ namespace Business.Concrete
                 };
             }
 
-            else
-                return null;
         }
 
       
 
-        public async Task UpdateAsync(UpdateBrandDTO model)
-        {
-            var findBrand = await _brandDAL.GetAsync(x => x.Id == model.Id);
-
-            if (findBrand != null)
-            {
-                findBrand.Name = model.Name;
-                await _brandDAL.UpdateAsync(findBrand);
-            }
-        }
+        
     }
 }

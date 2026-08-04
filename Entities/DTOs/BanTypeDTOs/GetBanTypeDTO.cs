@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Entities.DTOs.BanTypeDTOs
 {
-    public class GetBanTypeDTO
+    public record GetBanTypeDTO
     {
         public Guid Id { get; set; }
 
