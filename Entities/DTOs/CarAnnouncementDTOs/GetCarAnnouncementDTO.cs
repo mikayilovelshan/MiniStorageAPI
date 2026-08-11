@@ -20,6 +20,6 @@ namespace Entities.DTOs.CarAnnouncementDTOs
         public Model Model { get; set; }
         public City City { get; set; }
         public Bantype Bantype { get; set; }
-        public List<Photo> Photos { get; set; }
+        //public List<Photo> Photos { get; set; }
     }
 }

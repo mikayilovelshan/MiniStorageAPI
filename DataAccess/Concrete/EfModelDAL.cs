@@ -21,10 +21,10 @@ namespace DataAccess.Concrete
                     .Include(m => m.Brand)
                     .Include(m => m.Bantype);
 
-            if (!tracking)
-            {
-                query = query.AsNoTracking();
-            }
+            
+            if(!tracking)
+             query = query.AsNoTracking();
+            
                    
             if(expression != null)
                 query = query.Where(expression);    

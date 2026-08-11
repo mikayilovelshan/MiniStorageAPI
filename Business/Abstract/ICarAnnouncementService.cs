@@ -6,12 +6,8 @@ using System.Text;
 
 namespace Business.Abstract
 {
-    public interface ICarAnnouncementService
+    public interface ICarAnnouncementService : IServiceBase<GetCarAnnouncementDTO, CreateCarAnnouncementDTO, UpdateCarAnnouncementDTO>
     {
-        Task CreateCarAsync(CreateCarAnnouncementDTO model);
 
-        Task UpdateCarAsync(UpdateCarAnnouncementDTO model);
-
-        Task GetCarAsync(GetCarAnnouncementDTO model);
     }
 }
