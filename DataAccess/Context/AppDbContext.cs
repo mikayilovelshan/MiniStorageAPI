@@ -1,4 +1,6 @@
 ﻿using Entities.Entities;
+using Entities.Entities.Users;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using System;
@@ -8,7 +10,7 @@ using System.Text;
 
 namespace DataAccess.Context
 {
-    public class AppDbContext : DbContext
+    public class AppDbContext : IdentityDbContext<AppUser,AppRole,Guid>
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -32,5 +34,7 @@ namespace DataAccess.Context
         public DbSet<Model> Models { get; set; }
 
         public DbSet<Photo> Photos { get; set; }
+
+     
     }
 }

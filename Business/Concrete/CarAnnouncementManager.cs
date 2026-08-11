@@ -44,9 +44,10 @@ namespace Business.Concrete
                 IsBarter = entity.IsBarter,
                 IsCredit = entity.IsCredit,
 
-                Model = entity.Model,
-                City = entity.City,
-                Bantype = entity.Bantype
+                Model = entity.Model.Name,
+                City = entity.City.Name,
+                Bantype = entity.Bantype.Name,
+                Brand = entity.Model.Brand.Name
             },
 
             (updateDTO, existingEntity) =>

@@ -17,9 +17,10 @@ namespace Entities.DTOs.CarAnnouncementDTOs
         public bool IsNew { get; set; }
         public bool IsCredit { get; set; }
         public bool IsBarter { get; set; }
-        public Model Model { get; set; }
-        public City City { get; set; }
-        public Bantype Bantype { get; set; }
+        public string Brand  { get; set; }
+        public string Model { get; set; }
+        public string City { get; set; }
+        public string Bantype { get; set; }
         //public List<Photo> Photos { get; set; }
     }
 }
