@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace WebUI.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class CarAnnouncementController : ControllerBase
     {

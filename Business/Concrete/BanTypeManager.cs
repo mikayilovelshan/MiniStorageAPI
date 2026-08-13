@@ -14,18 +14,22 @@ namespace Business.Concrete
 
             createDTO => new Bantype
             {
-                Name = createDTO.Name
+                Name = createDTO.Name,
+                CreatedDate = DateTime.Now
             },
 
             entity => new GetBanTypeDTO
             {
                 Id = entity.Id,
                 Name = entity.Name,
+                
             },
 
             (updateDTO, existingDTO) =>
             {
                 existingDTO.Name = updateDTO.Name;
+                existingDTO.UpdatedDate = DateTime.Now;
+               
             })
 
         {

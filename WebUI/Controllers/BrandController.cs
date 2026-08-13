@@ -1,12 +1,13 @@
 ﻿using Business.Abstract;
 using Entities.DTOs.BrandDTO;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace WebUI.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class BrandController(IBrandService _brandService) : ControllerBase
     {
@@ -33,7 +34,7 @@ namespace WebUI.Controllers
             
         }
         [HttpPost]
-
+        [Authorize]
         public async Task<IActionResult> Add(CreateBrandDTO model)
         {
             if(!ModelState.IsValid)
