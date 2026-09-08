@@ -31,13 +31,11 @@ namespace WebUI.Controllers
 
         public async Task<IActionResult> Login([FromBody] LoginDTO model)
         {
-            if(!ModelState.IsValid) 
-                return BadRequest();
-            
+          
           var result = await _authService.Login(model);
 
             if (result == null)
-                return Unauthorized(new { message = "Email/İstifadəçi adı və ya şifrə yanlışdır. " });
+                return Unauthorized(new { message = "Email/İstifadəçi adı və ya şifrə yanlışdır." });
 
             return Ok(result);
           

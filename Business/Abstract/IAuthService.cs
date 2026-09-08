@@ -1,4 +1,5 @@
 ﻿using Entities.DTOs.AuthDTOs;
+using Entities.Entities.Users;
 using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
@@ -15,5 +16,6 @@ namespace Business.Abstract
         public Task<TokenDTO?> RefreshToken(RefreshTokenDTO model);
 
         public Task Logout(string userId);
+        
     }
 }

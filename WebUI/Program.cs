@@ -52,6 +52,7 @@ builder.Services.AddAuthentication(options =>
     };
 });
 builder.Services.AddScoped<IAuthService, AuthManager>();
+builder.Services.AddScoped<ITokenService, TokenManager>();
 builder.Services.AddScoped<ICityDAL, EfCityDAL>();
 builder.Services.AddScoped<ICityService, CityManager>();
 

@@ -17,7 +17,7 @@ namespace Business.Concrete
 {
     public class AuthManager(UserManager<AppUser> _userManager,
                             RoleManager<AppRole> _roleManager,
-                            IConfiguration _configuration) : IAuthService
+                            ITokenService _tokenService) : IAuthService
     {
         public async Task<TokenDTO?> Login(LoginDTO model)
         {
@@ -27,17 +27,17 @@ namespace Business.Concrete
             if (user == null)
                 return null;
 
-            if (user == null || !await _userManager.CheckPasswordAsync(user, model.Password))
+            if (!await _userManager.CheckPasswordAsync(user, model.Password))
                 return null;
 
-            return await CreateTokenAsync(user);
+            return await GenerateAndSaveTokensAsync(user);
 
            
         }
 
-        private async Task<TokenDTO> CreateTokenAsync(AppUser user)
+        private async Task<TokenDTO> GenerateAndSaveTokensAsync(AppUser user)
         {
-            var tokenDTO = await GenerateAccessToken(user);
+            var tokenDTO = await _tokenService.CreateTokenAsync(user);
 
             string newRefreshToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
 
@@ -57,51 +57,9 @@ namespace Business.Concrete
 
             if (user == null || user.RefreshTokenEndDate < DateTime.UtcNow)
                 return null;
-            return await CreateTokenAsync(user);
+            return await GenerateAndSaveTokensAsync(user);
         }
-        private async Task<TokenDTO> GenerateAccessToken(AppUser user)
-        {
-            var authClaims = new List<Claim>
-            {
-                new(ClaimTypes.NameIdentifier, user.Id.ToString()),
-                new(ClaimTypes.Email, user.Email ?? string.Empty ),
-                new(ClaimTypes.Name, user.UserName ?? string.Empty),
-                new(JwtRegisteredClaimNames.Jti,Guid.NewGuid().ToString())
-            };
-
-            var userRoles = await _userManager.GetRolesAsync(user);
-
-            foreach(var userRole in userRoles)
-            {
-                authClaims.Add(new Claim(ClaimTypes.Role, userRole));
-            }
-
-            var secretKey = _configuration["JWT:Secret"];
-
-            if (string.IsNullOrWhiteSpace(secretKey))
-            {
-                throw new InvalidOperationException("Secret key not found or empty");
-            }
-
-            var authSignInKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
-
-            var tokenExpiration = DateTime.UtcNow.AddMinutes(5);
-
-            var token = new JwtSecurityToken(
-                issuer : _configuration["JWT:ValidIssuer"],
-                audience: _configuration["JWT:ValidAudience"],
-                claims: authClaims,
-                expires: tokenExpiration,
-                signingCredentials: new SigningCredentials(authSignInKey, SecurityAlgorithms.HmacSha256)
-
-                );
-
-            return new TokenDTO
-            {
-                AccessToken = new JwtSecurityTokenHandler().WriteToken(token),
-                AccessTokenExpiration = tokenExpiration.ToLocalTime()
-            };
-        }
+       
         public async Task<IdentityResult> Register(RegisterDTO model)
         {
             AppUser user = new()
